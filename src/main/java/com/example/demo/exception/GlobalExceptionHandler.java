@@ -66,5 +66,15 @@ public class GlobalExceptionHandler {
 		    		return ResponseEntity.ok(err);
 		}
 
+	 @ExceptionHandler(RatingNotFoundException.class)
+		public ResponseEntity<Object> handleExceptions(RatingNotFoundException ex)
+		{
+			List<String> list = new ArrayList<>();
+			list.add("Error Details : Rating Not Found");
+		    list.add("Error message : "+ex.getLocalizedMessage());
+		    list.add("TimeStamp : "+System.currentTimeMillis());
+		    ErrorMessage err = new ErrorMessage(HttpURLConnection.HTTP_BAD_REQUEST,Constants.FAILURE,"Ratings not found",list);
+		    		return ResponseEntity.ok(err);
+		}
 }
 

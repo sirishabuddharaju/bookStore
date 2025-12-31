@@ -1,5 +1,10 @@
 package com.example.demo.entity;
 
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -30,6 +35,17 @@ public class UserRegister {
 	private String password;
 	@Column(name="contactId")
 	private Long contactId;
+	@Column(name = "prime",columnDefinition = "TINYINT(1)")
+	private Boolean prime;
+
+	@CreationTimestamp
+	@Column(name = "createdDate")
+	public LocalDateTime createdDate;
+	
+	
+	@UpdateTimestamp
+	@Column(name = "updatedDate")
+	public LocalDateTime updatedDate;
 	
 
 }
